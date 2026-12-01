@@ -317,11 +317,11 @@ class PasajeController extends Controller
 
                 $origenPermitido = match (true) {
                     $i === $ultimoIndex, $estaBloqueado => false,
-                    $esAdmin => true,
-                    default => (
-                        $sucPueblito !== null
-                        && $sucPueblito === $sucursalUsuario?->id
-                    ) || $p->pueblito?->sucursal?->venta_otras == 1,
+                    $esAdmin                            => true,
+                    !$sucursalUsuario?->venta_otras     => $sucPueblito === $sucursalUsuario?->id,
+                    default                             => $sucPueblito === $sucursalUsuario->id
+                        || $sucPueblito === null
+                        || $p->pueblito?->sucursal?->venta_otras == 1,
                 };
 
                 $item = [

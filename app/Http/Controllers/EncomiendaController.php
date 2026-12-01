@@ -123,20 +123,40 @@ class EncomiendaController extends Controller
         $pueblitos = Pueblito::orderBy("descripcion", "asc")->get();
 
         $esAdmin = $user->hasRole('Administrador');
+        $sucursalUsuario = null;
 
-        $pueblitosOrigen = Pueblito::with('sucursal')
-            ->when(!$esAdmin, function ($query) use ($user) {
-                $query->where(function ($q) use ($user) {
+        if (!$esAdmin) {
+            $sucursalUsuario = Sucursal::find(auth()->user()->sucursal_id);
+        }
 
-                    $q->where('sucursal_id', $user->sucursal_id)
+        if ($esAdmin) {
 
-                        ->orWhereHas('sucursal', function ($sub) {
-                            $sub->where('venta_otras', 1);
-                        });
-                });
+            $pueblitosOrigen = Pueblito::with('sucursal')
+                ->orderBy('descripcion')
+                ->get();
+        } elseif (!$sucursalUsuario?->venta_otras) {
+
+            $pueblitosOrigen = Pueblito::where(
+                'sucursal_id',
+                $sucursalUsuario->id
+            )
+                ->with('sucursal')
+                ->orderBy('descripcion')
+                ->get();
+        } else {
+
+            $pueblitosOrigen = Pueblito::where(function ($query) use ($sucursalUsuario) {
+
+                $query->where('sucursal_id', $sucursalUsuario->id)
+                    ->orWhereNull('sucursal_id')
+                    ->orWhereHas('sucursal', function ($q) {
+                        $q->where('venta_otras', 1);
+                    });
             })
-            ->orderBy('descripcion')
-            ->get();
+                ->with('sucursal')
+                ->orderBy('descripcion')
+                ->get();
+        }
 
         $tipos_documentos = TipoDocumentoPersona::all();
         $tipos_documentos_facturas = TipoDocumentoFactura::all();
