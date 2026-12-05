@@ -123,40 +123,34 @@ class EncomiendaController extends Controller
         $pueblitos = Pueblito::orderBy("descripcion", "asc")->get();
 
         $esAdmin = $user->hasRole('Administrador');
-        $sucursalUsuario = null;
+        $sucursalUsuario = $user->sucursal;
 
-        if (!$esAdmin) {
-            $sucursalUsuario = Sucursal::find(auth()->user()->sucursal_id);
-        }
+        $pueblitosOrigen = Pueblito::with('sucursal')
+            ->when(!$esAdmin, function ($query) use ($sucursalUsuario) {
 
-        if ($esAdmin) {
+                if (!$sucursalUsuario) {
+                    $query->whereRaw('1 = 0');
+                    return;
+                }
 
-            $pueblitosOrigen = Pueblito::with('sucursal')
-                ->orderBy('descripcion')
-                ->get();
-        } elseif (!$sucursalUsuario?->venta_otras) {
+                if ($sucursalUsuario->venta_otras == 0) {
 
-            $pueblitosOrigen = Pueblito::where(
-                'sucursal_id',
-                $sucursalUsuario->id
-            )
-                ->with('sucursal')
-                ->orderBy('descripcion')
-                ->get();
-        } else {
+                    // Solo su propia sucursal
+                    $query->where('sucursal_id', $sucursalUsuario->id);
+                } else {
 
-            $pueblitosOrigen = Pueblito::where(function ($query) use ($sucursalUsuario) {
-
-                $query->where('sucursal_id', $sucursalUsuario->id)
-                    ->orWhereNull('sucursal_id')
-                    ->orWhereHas('sucursal', function ($q) {
-                        $q->where('venta_otras', 1);
+                    // Su sucursal, pueblitos y sucursales con venta_otras = 0
+                    $query->where(function ($q) use ($sucursalUsuario) {
+                        $q->where('sucursal_id', $sucursalUsuario->id)
+                            ->orWhereNull('sucursal_id')
+                            ->orWhereHas('sucursal', function ($sub) {
+                                $sub->where('venta_otras', 0);
+                            });
                     });
+                }
             })
-                ->with('sucursal')
-                ->orderBy('descripcion')
-                ->get();
-        }
+            ->orderBy('descripcion')
+            ->get();
 
         $tipos_documentos = TipoDocumentoPersona::all();
         $tipos_documentos_facturas = TipoDocumentoFactura::all();
