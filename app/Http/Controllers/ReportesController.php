@@ -31,6 +31,7 @@ use App\Models\TipoDocumentoFactura;
 use App\Models\TipoVehiculo;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
@@ -232,8 +233,14 @@ class ReportesController extends Controller
 
         $query = Venta::query()
             ->with([
-                'usuario.persona', 'sucursal', 'persona', 'tipoDocumentoFactura',
-                'pagos.metodoPago', 'pagos.billetera', 'pasajes', 'encomiendas',
+                'usuario.persona',
+                'sucursal',
+                'persona',
+                'tipoDocumentoFactura',
+                'pagos.metodoPago',
+                'pagos.billetera',
+                'pasajes',
+                'encomiendas',
                 'detalles.tipoServicio',
             ])
             ->whereBetween('fecha_emision', [$desde, $hasta]);
@@ -245,7 +252,7 @@ class ReportesController extends Controller
         if ($request->filled('estado')) $query->where('estado', $request->estado);
 
         if ($request->filled('metodo_pago_id')) {
-            $query->whereHas('pagos', fn ($q) => $q->where('metodo_pago_id', $request->metodo_pago_id));
+            $query->whereHas('pagos', fn($q) => $q->where('metodo_pago_id', $request->metodo_pago_id));
         }
 
         if ($request->filled('tipo_servicio')) {
@@ -255,7 +262,7 @@ class ReportesController extends Controller
             if ($tipo === 'pasaje') {
                 $query->whereHas('pasajes');
             } elseif ($tipo === 'encomienda' || $tipo === 'sobreequipaje') {
-                $query->whereHas('encomiendas', fn ($q) => $q->where('sobre_equipaje', $tipo === 'sobreequipaje'));
+                $query->whereHas('encomiendas', fn($q) => $q->where('sobre_equipaje', $tipo === 'sobreequipaje'));
             }
         }
 
@@ -964,106 +971,132 @@ class ReportesController extends Controller
     }
 
 
+
     private function queryHistorialPasajero(
         Carbon $desde,
         Carbon $hasta,
-        ?string $dni
-    ): \Illuminate\Database\Eloquent\Builder {
+        ?string $dni,
+        Request $request
+    ): Builder {
         return Pasaje::query()
             ->with([
                 'persona',
                 'usuario.persona',
-                'venta',
+                'venta.sucursal',
+                'venta.pagos.metodoPago',
+                'venta.pagos.billetera',
                 'salida.horario.ruta',
                 'origen',
                 'destino',
             ])
-            ->whereHas('venta', function ($query) use ($desde, $hasta) {
-                // Se conserva la fecha de venta utilizada por tu historial actual.
-                $query->whereBetween('created_at', [$desde, $hasta]);
+            ->whereHas('venta', function ($q) use ($desde, $hasta, $request) {
+                $q->whereBetween('created_at', [$desde, $hasta]);
+                if ($request->filled('pasajes_sucursal_id')) {
+                    $q->where('sucursal_id', $request->input('pasajes_sucursal_id'));
+                }
             })
-            ->when($dni !== null, function ($query) use ($dni) {
-                $query->whereHas('persona', function ($persona) use ($dni) {
-                    // Coincidencia exacta. El DNI permanece como texto.
-                    $persona->where('documento', $dni);
-                });
-            });
+            ->when($dni !== null, fn($q) => $q->whereHas(
+                'persona',
+                fn($p) => $p->where('documento', $dni)
+            ))
+            ->when(
+                $request->filled('pasajes_usuario_id'),
+                fn($q) => $q->where('usuario_id', $request->input('pasajes_usuario_id'))
+            );
     }
 
-    private function obtenerDatosHistorialPasajero(Request $request): array
+
+    private function obtenerDatosHistorialPasajero(\Illuminate\Http\Request $request): array
     {
-        $filtros = \Illuminate\Support\Facades\Validator::make([
-            'dni' => $request->input('dni'),
-            'period' => $request->input('period') ?? $request->input('periodo') ?? 'month',
-            'date_from' => $request->input('date_from') ?? $request->input('desde'),
-            'date_to' => $request->input('date_to') ?? $request->input('hasta'),
-        ], [
-            'dni' => ['bail', 'nullable', 'string', 'regex:/^[0-9]{8}$/'],
-            'period' => ['required', 'in:today,week,month,year,custom'],
+        $filtros = $request->validate([
+            'dni' => ['nullable', 'string', 'regex:/^[0-9]{8}$/'],
+            'period' => ['nullable', 'in:today,week,month,year,custom'],
             'date_from' => ['required_if:period,custom', 'nullable', 'date_format:Y-m-d'],
             'date_to' => ['required_if:period,custom', 'nullable', 'date_format:Y-m-d'],
-        ], [
-            'dni.regex' => 'El DNI debe contener exactamente 8 dígitos.',
-            'date_from.required_if' => 'Selecciona la fecha inicial.',
-            'date_to.required_if' => 'Selecciona la fecha final.',
-        ])->validate();
+            'pasajes_sucursal_id' => ['nullable', 'integer', 'min:1'],
+            'pasajes_usuario_id' => ['nullable', 'integer', 'min:1'],
+        ]);
 
-        // Comprueba también las fechas recibidas, antes de resolver el período.
-        if (
-            !empty($filtros['date_from']) && !empty($filtros['date_to'])
-            && $filtros['date_from'] > $filtros['date_to']
-        ) {
+        [$desde, $hasta] = $this->obtenerFechas($request);
+        if ($hasta->lt($desde)) {
             throw \Illuminate\Validation\ValidationException::withMessages([
-                'date_to' => 'La fecha final debe ser igual o posterior a la inicial.',
+                'date_to' => 'La fecha final no puede ser anterior a la inicial.',
             ]);
         }
 
         $dni = filled($filtros['dni'] ?? null) ? $filtros['dni'] : null;
-        [$desde, $hasta] = $this->obtenerFechas($request);
 
-        if ($hasta->lt($desde)) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
-                'date_to' => 'La fecha final debe ser igual o posterior a la inicial.',
-            ]);
-        }
-
-        $filas = $this->queryHistorialPasajero($desde, $hasta, $dni)
-            ->orderBy('salida_id')
-            ->orderBy('asiento_numero')
-            ->orderBy('id')
-            ->get()
+        $filas = $this->queryHistorialPasajero($desde, $hasta, $dni, $request)
+            ->orderBy('id')->get()
             ->map(function ($pasaje) {
                 $persona = $pasaje->persona;
-                $nombre = trim($persona?->nombre_completo ?? '');
-
+                $venta = $pasaje->venta;
+                $nombre = trim((string) ($persona?->nombre_completo ?? ''));
                 if ($nombre === '') {
                     $nombre = trim(implode(' ', array_filter([
                         $persona?->nombres,
                         $persona?->apellido_paterno,
                         $persona?->apellido_materno,
-                    ], fn($valor) => $valor !== null && $valor !== '')));
+                    ])));
                 }
 
-                $comprobante = collect([$pasaje->venta?->serie, $pasaje->venta?->numero])
-                    ->filter(fn($valor) => $valor !== null && $valor !== '')
-                    ->map(fn($valor) => $this->textoReportePasajes($valor))
-                    ->implode('-');
+                $metodos = $venta?->cajaDetalles
+                    ?->where('anulado', false)
+                    ->map(function ($pago) {
+
+                        $billetera = $pago->billetera_digital?->descripcion;
+
+                        if (!empty($billetera)) {
+                            return 'BILLETERA DIGITAL - ' . mb_strtoupper($billetera);
+                        }
+
+                        return mb_strtoupper(
+                            $pago->metodoPago?->descripcion ?? 'SIN MÉTODO'
+                        );
+                    })
+                    ->unique()
+                    ->implode(', ') ?: '-';
+
+                // Estos campos de Salida deben cotejarse con tu modelo concreto.
+                // Si no existen en tu proyecto se mostrará '-', nunca una fecha inventada.
+                $fechaViaje = $pasaje->salida?->fecha_salida ?? $pasaje->salida?->fecha ?? null;
+                $horaSalida = $pasaje->salida?->hora_salida ?? $pasaje->salida?->hora ?? null;
+                $fechaViaje = $fechaViaje
+                    ? \Illuminate\Support\Carbon::parse($fechaViaje)->format('d/m/Y') : '-';
+                $horaSalida = $horaSalida
+                    ? \Illuminate\Support\Carbon::parse($horaSalida)->format('H:i') : '-';
+
+                $serie = $this->textoReportePasajes($venta?->serie);
+                $numero = $this->textoReportePasajes($venta?->numero);
+                $boleto = $pasaje->codigo ?? $pasaje->numero_boleto ?? null;
+                $estado = match ($pasaje->estado) {
+                    'V' => "VENDIDO",
+                    'X' => "CANCELADO",
+                    'R' => "RESERVADO",
+                };
 
                 return [
-                    'fecha' => $pasaje->venta?->created_at?->format('d/m/Y H:i') ?? '-',
-                    'comprobante' => $comprobante ?: '-',
+                    'fecha' => $venta?->fecha_emision?->format('d/m/Y H:i')
+                        ?? $venta?->created_at?->format('d/m/Y H:i') ?? '-',
+                    'boleto' => $boleto ? (string) $boleto : 'ID ' . $pasaje->id,
+                    'comprobante' => trim($serie . '-' . $numero, '-'),
+                    'serie' => $serie,
+                    'numero' => $numero,
                     'pasajero' => $nombre ?: 'SIN PASAJERO',
-                    'documento' => $this->textoReportePasajes($persona?->documento) ?: '-',
-                    'ruta' => $this->textoReportePasajes($pasaje->salida?->horario?->ruta?->nombre) ?: '-',
-                    'origen' => $this->textoReportePasajes($pasaje->origen?->descripcion
-                        ?? $pasaje->origen?->nombre) ?: '-',
-                    'destino' => $this->textoReportePasajes($pasaje->destino?->descripcion
-                        ?? $pasaje->destino?->nombre) ?: '-',
+                    'documento' => $this->textoReportePasajes($persona?->documento),
+                    'origen' => $this->textoReportePasajes($pasaje->origen?->descripcion ?? $pasaje->origen?->nombre) ?: '-',
+                    'destino' => $this->textoReportePasajes($pasaje->destino?->descripcion ?? $pasaje->destino?->nombre) ?: '-',
+                    'fecha_viaje' => $fechaViaje,
+                    'hora_salida' => $horaSalida,
                     'asiento' => $this->textoReportePasajes($pasaje->asiento_numero),
+                    'vehiculo' => $this->textoReportePasajes($pasaje->salida?->horario?->ruta?->nombre) ?: '-',
+                    'precio' => (float) ($pasaje->precio_cobrado ?? $pasaje->precio_pasaje ?? 0),
+                    'medio_pago' => $metodos,
                     'vendedor' => $this->textoReportePasajes($pasaje->usuario?->persona?->nombre_completo
                         ?? $pasaje->usuario?->name) ?: 'SIN USUARIO',
-                    'estado' => $this->textoReportePasajes($pasaje->estado),
-                    'precio' => (float) ($pasaje->precio_cobrado ?? $pasaje->precio_pasaje ?? 0),
+                    'sucursal' => $this->textoReportePasajes($venta?->sucursal?->nombre_comercial
+                        ?? $venta?->sucursal?->nombre) ?: 'SIN SUCURSAL',
+                    'estado' => $estado,
                 ];
             });
 
@@ -1073,10 +1106,10 @@ class ReportesController extends Controller
             'hasta' => $hasta,
             'dni' => $dni,
             'cantidadPasajes' => $filas->count(),
-            // Conserva la suma de todos los importes que mostraba tu PDF original.
             'totalImporte' => $filas->sum('precio'),
         ];
     }
+
 
     private function textoReportePasajes(mixed $valor): string
     {

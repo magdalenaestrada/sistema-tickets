@@ -202,88 +202,21 @@
         <div class="ed-category-nav mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><strong>Explorar por área</strong><div class="text-muted small">Selecciona una categoría para ver sus reportes.</div></div></div>
             <div class="ed-category-pills" id="edCategoryPills">
-                <button type="button" class="ed-pill active" data-category="all"><i class="bi bi-grid"></i> Todos</button>
-                <button type="button" class="ed-pill" data-category="ventas"><i class="bi bi-cash-stack"></i> Ventas</button>
-                <button type="button" class="ed-pill" data-category="operaciones"><i class="bi bi-bus-front"></i> Operaciones</button>
-                <button type="button" class="ed-pill" data-category="caja"><i class="bi bi-wallet2"></i> Caja</button>
-                <button type="button" class="ed-pill" data-category="control"><i class="bi bi-shield-check"></i> Control</button>
-                <button type="button" class="ed-pill" data-category="comprobantes"><i class="bi bi-receipt"></i> Comprobantes</button>
-            </div>
+<button type="button" class="ed-pill active" data-category="all"><i class="bi bi-grid"></i> Todos</button>
+<button type="button" class="ed-pill" data-category="ventas"><i class="bi bi-cash-stack"></i> Ventas</button>
+<button type="button" class="ed-pill" data-category="pasajeros"><i class="bi bi-people"></i> Pasajeros</button>
+<button type="button" class="ed-pill" data-category="sobreequipaje"><i class="bi bi-suitcase-lg"></i> Sobreequipaje</button>
+<button type="button" class="ed-pill" data-category="operaciones"><i class="bi bi-bus-front"></i> Operaciones</button>
+<button type="button" class="ed-pill" data-category="caja"><i class="bi bi-wallet2"></i> Caja y recaudación</button>
+<button type="button" class="ed-pill" data-category="administracion-control"><i class="bi bi-shield-check"></i> Administración</button>
+</div>
         </div>
         <div id="edSinResultados" class="ed-empty mb-3" hidden>No encontramos reportes con esos criterios.</div>
 
-        {{-- =========================================================
-            GRID
-        ========================================================== --}}
+        {{-- Catálogo completo del prototipo. Los botones sin respaldo están desactivados. --}}
         <div class="row g-4">
-
-
-            {{-- =====================================================
-                1. VENTAS
-            ====================================================== --}}
-            <div class="col-12 ed-report-section" data-ed-category="ventas">
-
-                <div class="card border-0 shadow-sm rounded-4 ed-category-card">
-
-                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-
-                        <div class="d-flex align-items-center justify-content-between">
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <div class="icon-box bg-primary-subtle text-primary rounded-3 p-2 d-flex align-items-center justify-content-center"
-                                    style="width:38px;height:38px">
-
-                                    <i class="bi bi-cash-stack fs-5"></i>
-
-                                </div>
-
-                                <div>
-                                    <h5 class="card-title fw-bold mb-0">
-                                        1. Reportes de Ventas
-                                    </h5>
-
-                                    <small class="text-muted">
-                                        Ventas, servicios y desempeño comercial
-                                    </small>
-                                </div>
-
-                            </div>
-
-                            <span class="badge bg-light text-muted fw-normal border">
-                                Ventas
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-body p-4">
-
-                        <div class="row g-3">
-
-
-                            {{-- GENERAL --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-bar-chart-fill me-2 text-primary"></i>
-                                            Reporte General de Ventas
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Consolidado general de pasajes, encomiendas y sobreequipajes.
-                                        </p>
-
-                                        <select id="reporte_general_sucursal"
-                                            class="form-select form-select-sm border-0 shadow-sm">
-
-                                            <option value="">
+<section class="col-12 ed-report-section" data-ed-category="ventas"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-cash-stack"></i></div><div><h5 class="fw-bold mb-1">1. Reportes de ventas</h5><p class="small text-muted mb-0">Ventas, facturación y desempeño comercial.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-bar-chart-fill"></i></span><div><h6 class="mb-1">Reporte General de Ventas</h6><p class="mb-0">Consolidado general de pasajes, encomiendas y sobreequipajes.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_general_sucursal">Sucursal</label><select class="form-select form-select-sm border-0 shadow-sm" id="reporte_general_sucursal">
+<option value="">
                                                 Todas las Sucursales
                                             </option>
 
@@ -293,262 +226,49 @@
                                                 </option>
                                             @endforeach
 
-                                        </select>
-                                        <select id="reporte_general_usuario" class="form-select form-select-sm mt-2">
-                                            <option value="">Todos los vendedores</option>
+                                        </select></div><div class="ed-filter-item"><label for="reporte_general_usuario">Vendedor</label><select class="form-select form-select-sm mt-2" id="reporte_general_usuario">
+<option value="">Todos los vendedores</option>
                                             @foreach ($usuarios as $usuario)
                                                 <option value="{{ $usuario->id }}">{{ $usuario->persona?->nombre_completo ?? $usuario->name }}</option>
                                             @endforeach
-                                        </select>
-                                        <select id="reporte_general_servicio" class="form-select form-select-sm mt-2">
-                                            <option value="">Todos los servicios</option>
-                                            <option value="pasaje">Pasajes</option>
-                                            <option value="encomienda">Encomiendas</option>
-                                            <option value="sobreequipaje">Sobreequipajes</option>
-                                        </select>
-                                        <select id="reporte_general_metodo_pago" class="form-select form-select-sm mt-2">
-                                            <option value="">Todos los medios de pago</option>
+                                        </select></div><div class="ed-filter-item"><label for="reporte_general_servicio">Servicio</label><select class="form-select form-select-sm mt-2" id="reporte_general_servicio">
+<option value="">Todos los servicios</option>
+<option value="pasaje">Pasajes</option>
+<option value="encomienda">Encomiendas</option>
+<option value="sobreequipaje">Sobreequipajes</option>
+</select></div><div class="ed-filter-item"><label for="reporte_general_metodo_pago">Medio de pago</label><select class="form-select form-select-sm mt-2" id="reporte_general_metodo_pago">
+<option value="">Todos los medios de pago</option>
                                             @foreach ($metodosPagoReporte as $metodo)
                                                 <option value="{{ $metodo->id }}">{{ $metodo->nombre ?? $metodo->descripcion }}</option>
                                             @endforeach
-                                        </select>
-                                        <select id="reporte_general_estado" class="form-select form-select-sm mt-2">
-                                            <option value="">Todos los estados</option>
-                                            <option value="EMITIDO">Emitido</option>
-                                            <option value="ANULADO">Anulado</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100 rounded-2"
-                                            onclick="exportarVentasGeneral('pdf')">
-
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                        </select></div><div class="ed-filter-item"><label for="reporte_general_estado">Estado</label><select class="form-select form-select-sm mt-2" id="reporte_general_estado">
+<option value="">Todos los estados</option>
+<option value="EMITIDO">Emitido</option>
+<option value="ANULADO">Anulado</option>
+</select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100 rounded-2" onclick="exportarVentasGeneral('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
 
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100 rounded-2"
-                                            onclick="exportarVentasGeneral('excel')">
-
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100 rounded-2" onclick="exportarVentasGeneral('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
 
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="report-card ed-report-card">
-                                    <div>
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-ticket-perforated me-2 text-primary"></i>
-                                            Venta de Pasajes
-                                        </h6>
-                                        <p class="text-muted micro-text mb-3">
-                                            Boletos, pasajeros, rutas, asientos e importes del período seleccionado.
-                                        </p>
-
-                                        <div class="ed-linked-filter">
-                                            <i class="bi bi-person-check me-1"></i>
-                                            Usa el DNI del buscador general.
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarVentaPasajes('pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i> PDF
-                                        </button>
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarVentaPasajes('excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i> Excel
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-
-
-                            {{-- ENCOMIENDAS --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-box-seam me-2 text-primary"></i>
-                                            Venta de Encomiendas
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Remitentes, destinatarios, bultos, peso, rutas e importes.
-                                        </p>
-
-                                        {{-- DNI opcional: puede coincidir con emisor o receptor --}}
-                                        <label for="reporte_encomiendas_tipo_persona" class="form-label small fw-semibold">
-                                            Buscar como
-                                        </label>
-                                        <select id="reporte_encomiendas_tipo_persona"
-                                            class="form-select form-select-sm mb-2">
-                                            <option value="ambos">Emisor o receptor</option>
-                                            <option value="emisor">Solo emisor</option>
-                                            <option value="receptor">Solo receptor</option>
-                                        </select>
-
-                                        <div class="ed-linked-filter mt-2">
-                                            <i class="bi bi-person-check me-1"></i>
-                                            Usa el DNI del buscador general.
-                                        </div>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarVentaEncomiendas('pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
-                                            PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarVentaEncomiendas('excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
-                                            Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- SOBREEQUIPAJE --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-luggage me-2 text-primary"></i>
-                                            Venta de Sobreequipaje
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Sobreequipaje relacionado al boleto, pasajero y viaje.
-                                        </p>
-                                        <div class="ed-linked-filter">
-                                            <i class="bi bi-person-check me-1"></i>
-                                            Filtra por DNI del pasajero desde el buscador general.
-                                        </div>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarVentaSobreequipaje('pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
-                                            PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarVentaSobreequipaje('excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
-                                            Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- RUTA --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-signpost-2 me-2 text-primary"></i>
-                                            Ventas por Ruta
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Resumen de operaciones e ingresos por origen y destino.
-                                        </p>
-
-                                        <select id="reporte_ruta_id"
-                                            class="form-select form-select-sm border-0 shadow-sm">
-
-                                            <option value="">
-                                                Todas las Rutas
-                                            </option>
-
-                                            @foreach ($rutas as $ruta)
-                                                <option value="{{ $ruta->id }}">
-                                                    {{ $ruta->nombre ?? $ruta->descripcion }}
-                                                </option>
-                                            @endforeach
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarVentasRuta('pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
-                                            PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarVentasRuta('excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
-                                            Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- VENDEDOR --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-person-badge me-2 text-primary"></i>
-                                            Ventas por Vendedor
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Ventas, operaciones, anulaciones y total neto por vendedor.
-                                        </p>
-
-                                        <select id="reporte_vendedor_id"
-                                            class="form-select form-select-sm border-0 shadow-sm">
-
-                                            <option value="">
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-ticket-perforated"></i></span><div><h6 class="mb-1">Venta general de pasajes</h6><p class="mb-0">Boletos, pasajeros, rutas, asientos e importes. El DNI se ingresa en el buscador superior.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros de pasajes</summary>
+<div class="ed-proto-fields">
+<div class="ed-filter-item"><label for="pasajes_sucursal_id">Sucursal de venta</label>
+<select id="pasajes_sucursal_id" class="form-select form-select-sm"><option value="">Todas las sucursales</option>
+@foreach($sucursales as $sucursal)<option value="{{ $sucursal->id }}">{{ $sucursal->nombre_comercial ?? $sucursal->nombre }}</option>@endforeach
+</select></div>
+<div class="ed-filter-item"><label for="pasajes_usuario_id">Vendedor</label>
+<select id="pasajes_usuario_id" class="form-select form-select-sm"><option value="">Todos los vendedores</option>
+@foreach($usuarios as $usuario)<option value="{{ $usuario->id }}">{{ $usuario->persona?->nombre_completo ?? $usuario->name }}</option>@endforeach
+</select></div>
+</div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarVentaPasajes('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i> PDF
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarVentaPasajes('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i> Excel
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-person-badge"></i></span><div><h6 class="mb-1">Ventas por usuario / cajero</h6><p class="mb-0">Ventas, operaciones, anulaciones y total neto por vendedor.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_vendedor_id">Vendedor</label><select class="form-select form-select-sm border-0 shadow-sm" id="reporte_vendedor_id">
+<option value="">
                                                 Todos los Vendedores
                                             </option>
 
@@ -558,168 +278,73 @@
                                                 </option>
                                             @endforeach
 
-                                        </select>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarVentasUsuario('pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                        </select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarVentasUsuario('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarVentasUsuario('excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarVentasUsuario('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- SUCURSAL --}}
-                            <div class="col-12 col-md-6 col-lg-4">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-building me-2 text-primary"></i>
-                                            Ventas por Sucursal
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Resumen de ventas y operaciones por agencia.
-                                        </p>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('ventas-sucursal','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-building"></i></span><div><h6 class="mb-1">Ventas por agencia / sucursal</h6><p class="mb-0">Resumen de ventas y operaciones por agencia.</p></div></div><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('ventas-sucursal','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('ventas-sucursal','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('ventas-sucursal','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-signpost-2"></i></span><div><h6 class="mb-1">Ventas por ruta</h6><p class="mb-0">Resumen de operaciones e ingresos por origen y destino.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_ruta_id">Ruta</label><select class="form-select form-select-sm border-0 shadow-sm" id="reporte_ruta_id">
+<option value="">
+                                                Todas las Rutas
+                                            </option>
 
-                                    </div>
+                                            @foreach ($rutas as $ruta)
+                                                <option value="{{ $ruta->id }}">
+                                                    {{ $ruta->nombre ?? $ruta->descripcion }}
+                                                </option>
+                                            @endforeach
 
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- =====================================================
-                2. OPERACIONES Y VIAJES
-            ====================================================== --}}
-            <div class="col-12 col-xl-6 ed-report-section" data-ed-category="operaciones">
-
-                <div class="card border-0 shadow-sm rounded-4 h-100 ed-category-card">
-
-                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-
-                        <div class="d-flex align-items-center justify-content-between">
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <div class="icon-box bg-danger-subtle text-danger rounded-3 p-2"
-                                    style="width:38px;height:38px">
-
-                                    <i class="bi bi-bus-front fs-5"></i>
-
-                                </div>
-
-                                <h5 class="fw-bold mb-0">
-                                    2. Operaciones y Viajes
-                                </h5>
-
-                            </div>
-
-                            <span class="badge bg-light text-muted border">
-                                Operaciones
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-body p-4">
-
-                        <div class="row g-3">
-
-                            <div class="col-12">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-bus-front-fill me-2 text-danger"></i>
-                                            Salidas y Liquidación por Viaje
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Relaciona cada salida con sus pasajes,
-                                            sobreequipajes, encomiendas y ventas totales.
-                                        </p>
-
-                                        <div class="row g-2">
-
-                                            <div class="col-md-6">
-
-                                                <select id="reporte_salida_estado" class="form-select form-select-sm">
-
-                                                    <option value="">
+                                        </select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarVentasRuta('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarVentasRuta('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
+                                            Excel
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-box-seam"></i></span><div><h6 class="mb-1">Venta de encomiendas</h6><p class="mb-0">Remitentes, destinatarios, bultos, peso y rutas. DNI opcional en el buscador superior.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_encomiendas_tipo_persona">Buscar como</label><select class="form-select form-select-sm mb-2" id="reporte_encomiendas_tipo_persona">
+<option value="ambos">Emisor o receptor</option>
+<option value="emisor">Solo emisor</option>
+<option value="receptor">Solo receptor</option>
+</select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarVentaEncomiendas('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarVentaEncomiendas('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
+                                            Excel
+                                        </button></div></article></div></div></div></div></section>
+<section class="col-12 ed-report-section" data-ed-category="pasajeros"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-people"></i></div><div><h5 class="fw-bold mb-1">2. Pasajeros</h5><p class="small text-muted mb-0">Manifiestos, abordajes y consultas del historial del pasajero.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-people"></i></span><div><h6 class="mb-1">Transportados por ruta <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Pasajeros, bus, asiento, documento, punto y estado de abordaje.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-clock-history"></i></span><div><h6 class="mb-1">Historial de pasajero <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Búsqueda por documento o nombre para consultar compras, rutas, asiento y estado de boleto.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div></div></div></div></section>
+<section class="col-12 ed-report-section" data-ed-category="sobreequipaje"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-suitcase-lg"></i></div><div><h5 class="fw-bold mb-1">3. Sobreequipaje</h5><p class="small text-muted mb-0">Control de exceso de peso e importes cobrados por equipaje adicional.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-suitcase-lg"></i></span><div><h6 class="mb-1">Sobreequipaje por ruta</h6><p class="mb-0">Equipaje adicional, pasajero y viaje. DNI opcional en el buscador superior.</p></div></div><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarVentaSobreequipaje('pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarVentaSobreequipaje('excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
+                                            Excel
+                                        </button></div></article></div></div></div></div></section>
+<section class="col-12 ed-report-section" data-ed-category="operaciones"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-bus-front"></i></div><div><h5 class="fw-bold mb-1">4. Operativa de viajes y asientos</h5><p class="small text-muted mb-0">Monitoreo de salidas, cancelaciones, liquidaciones y ocupación por viaje.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-bus-front"></i></span><div><h6 class="mb-1">Viajes realizados <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Código de viaje, bus, conductores, ruta y horarios programados frente a los reales.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-x-circle"></i></span><div><h6 class="mb-1">Viajes cancelados <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Viaje, ruta, horario original, bus, motivo y responsable de la cancelación.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-grid-3x3-gap"></i></span><div><h6 class="mb-1">Ocupación de asientos <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Capacidad total, asientos vendidos y libres, más el porcentaje de ocupación.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-bus-front"></i></span><div><h6 class="mb-1">Salidas y liquidación por viaje</h6><p class="mb-0">Relaciona cada salida con sus pasajes,
+                                            sobreequipajes, encomiendas y ventas totales.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_salida_estado">Estado de salida</label><select class="form-select form-select-sm" id="reporte_salida_estado">
+<option value="">
                                                         Todos los Estados
                                                     </option>
-
-                                                    <option value="programado">
+<option value="programado">
                                                         Programado
                                                     </option>
-
-                                                    <option value="en_ruta">
+<option value="en_ruta">
                                                         En Ruta
                                                     </option>
-
-                                                    <option value="finalizado">
+<option value="finalizado">
                                                         Finalizado
                                                     </option>
-
-                                                    <option value="cancelado">
+<option value="cancelado">
                                                         Cancelado
                                                     </option>
-
-                                                </select>
-
-                                            </div>
-
-                                            <div class="col-md-6">
-
-                                                <select id="reporte_salida_ruta" class="form-select form-select-sm">
-
-                                                    <option value="">
+</select></div><div class="ed-filter-item"><label for="reporte_salida_ruta">Ruta</label><select class="form-select form-select-sm" id="reporte_salida_ruta">
+<option value="">
                                                         Todas las Rutas
                                                     </option>
 
@@ -729,451 +354,96 @@
                                                         </option>
                                                     @endforeach
 
-                                                </select>
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('salidas-liquidacion','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                                </select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('salidas-liquidacion','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('salidas-liquidacion','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('salidas-liquidacion','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- =====================================================
-                3. CAJA Y RECAUDACIÓN
-            ====================================================== --}}
-            <div class="col-12 col-xl-6 ed-report-section" data-ed-category="caja">
-
-                <div class="card border-0 shadow-sm rounded-4 h-100 ed-category-card">
-
-                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-
-                        <div class="d-flex align-items-center justify-content-between">
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <div class="icon-box bg-success-subtle text-success rounded-3 p-2"
-                                    style="width:38px;height:38px">
-
-                                    <i class="bi bi-wallet2 fs-5"></i>
-
-                                </div>
-
-                                <h5 class="fw-bold mb-0">
-                                    3. Caja y Recaudación
-                                </h5>
-
-                            </div>
-
-                            <span class="badge bg-light text-muted border">
-                                Caja
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-body p-4">
-
-                        <div class="row g-3">
-
-
-                            {{-- CAJA VENDEDOR --}}
-                            <div class="col-12 col-md-6">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-person-check me-2 text-success"></i>
-                                            Cuadre de Caja por Vendedor
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Ventas, anulaciones, devoluciones,
-                                            declarado, esperado y diferencias.
-                                        </p>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('cuadre-caja-vendedor','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                        </button></div></article></div></div></div></div></section>
+<section class="col-12 ed-report-section" data-ed-category="caja"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-wallet2"></i></div><div><h5 class="fw-bold mb-1">5. Caja y recaudación</h5><p class="small text-muted mb-0">Cuadres de caja y consolidado de ingresos por vendedor, sucursal y medio de pago.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-wallet2"></i></span><div><h6 class="mb-1">Cuadre de caja por vendedor</h6><p class="mb-0">Ventas, anulaciones, devoluciones,
+                                            declarado, esperado y diferencias.</p></div></div><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('cuadre-caja-vendedor','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('cuadre-caja-vendedor','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('cuadre-caja-vendedor','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- CAJA SUCURSAL --}}
-                            <div class="col-12 col-md-6">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-building-check me-2 text-success"></i>
-                                            Cuadre de Caja por Sucursal
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Consolidado de caja de todos los vendedores
-                                            de cada sucursal.
-                                        </p>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('cuadre-caja-sucursal','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-buildings"></i></span><div><h6 class="mb-1">Cuadre de caja por sucursal</h6><p class="mb-0">Consolidado de caja de todos los vendedores
+                                            de cada sucursal.</p></div></div><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('cuadre-caja-sucursal','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('cuadre-caja-sucursal','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('cuadre-caja-sucursal','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- MEDIO DE PAGO --}}
-                            <div class="col-12">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-credit-card me-2 text-success"></i>
-                                            Recaudación por Medio de Pago
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Efectivo, tarjeta, transferencia,
-                                            Yape, Plin y otros medios registrados.
-                                        </p>
-
-                                        <select id="reporte_medio_pago" class="form-select form-select-sm">
-
-                                            <option value="">
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-credit-card"></i></span><div><h6 class="mb-1">Recaudación por medio de pago</h6><p class="mb-0">Efectivo, tarjeta, transferencia,
+                                            Yape, Plin y otros medios registrados.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_medio_pago">Medio de pago</label><select class="form-select form-select-sm" id="reporte_medio_pago">
+<option value="">
                                                 Todos los Medios de Pago
                                             </option>
-
-                                            <option value="efectivo">
+<option value="efectivo">
                                                 Efectivo
                                             </option>
-
-                                            <option value="tarjeta">
+<option value="tarjeta">
                                                 Tarjeta / POS
                                             </option>
-
-                                            <option value="transferencia">
+<option value="transferencia">
                                                 Transferencia
                                             </option>
-
-                                            <option value="billetera">
+<option value="billetera">
                                                 Yape / Plin
                                             </option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('recaudacion-medio-pago','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+</select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('recaudacion-medio-pago','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('recaudacion-medio-pago','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('recaudacion-medio-pago','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- =====================================================
-                4. CONTROL DE OPERACIONES
-            ====================================================== --}}
-            <div class="col-12 col-xl-6 ed-report-section" data-ed-category="control">
-
-                <div class="card border-0 shadow-sm rounded-4 h-100 ed-category-card">
-
-                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-
-                        <div class="d-flex align-items-center justify-content-between">
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <div class="icon-box bg-warning-subtle text-warning-emphasis rounded-3 p-2"
-                                    style="width:38px;height:38px">
-
-                                    <i class="bi bi-arrow-counterclockwise fs-5"></i>
-
-                                </div>
-
-                                <h5 class="fw-bold mb-0">
-                                    4. Control de Operaciones
-                                </h5>
-
-                            </div>
-
-                            <span class="badge bg-light text-muted border">
-                                Auditoría
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-body p-4">
-
-                        <div class="row g-3">
-
-                            <div class="col-12">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-file-earmark-x me-2 text-warning"></i>
-                                            Anulaciones y Devoluciones
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Control de operaciones anuladas,
-                                            importes devueltos, motivos y usuarios responsables.
-                                        </p>
-
-                                        <select id="reporte_anulacion_servicio" class="form-select form-select-sm">
-
-                                            <option value="">
-                                                Todos los Servicios
-                                            </option>
-
-                                            <option value="pasaje">
-                                                Pasajes
-                                            </option>
-
-                                            <option value="encomienda">
-                                                Encomiendas
-                                            </option>
-
-                                            <option value="sobreequipaje">
-                                                Sobreequipaje
-                                            </option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('anulaciones-devoluciones','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
-                                            PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('anulaciones-devoluciones','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
-                                            Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- =====================================================
-                5. COMPROBANTES
-            ====================================================== --}}
-            <div class="col-12 col-xl-6 ed-report-section" data-ed-category="comprobantes">
-
-                <div class="card border-0 shadow-sm rounded-4 h-100 ed-category-card">
-
-                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-
-                        <div class="d-flex align-items-center justify-content-between">
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <div class="icon-box bg-info-subtle text-info rounded-3 p-2"
-                                    style="width:38px;height:38px">
-
-                                    <i class="bi bi-receipt fs-5"></i>
-
-                                </div>
-
-                                <h5 class="fw-bold mb-0">
-                                    5. Comprobantes de Venta
-                                </h5>
-
-                            </div>
-
-                            <span class="badge bg-light text-muted border">
-                                Tributario
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-body p-4">
-
-                        <div class="row g-3">
-
-                            <div class="col-12">
-
-                                <div class="report-card ed-report-card">
-
-                                    <div>
-
-                                        <h6 class="fw-bold text-dark mb-2">
-                                            <i class="bi bi-journal-check me-2 text-info"></i>
-                                            Reporte de Comprobantes de Venta
-                                        </h6>
-
-                                        <p class="text-muted micro-text mb-3">
-                                            Facturas, boletas y demás comprobantes
-                                            emitidos durante el período seleccionado.
-                                        </p>
-
-                                        <select id="reporte_tipo_comprobante" class="form-select form-select-sm">
-
-                                            <option value="">
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-people"></i></span><div><h6 class="mb-1">Clientes y cantidad de compras <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Resume cuántas compras realiza cada cliente en el período, cuántos boletos adquirió y el monto asociado.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-receipt"></i></span><div><h6 class="mb-1">Comprobantes de venta</h6><p class="mb-0">Facturas, boletas y demás comprobantes
+                                            emitidos durante el período seleccionado.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_tipo_comprobante">Tipo de comprobante</label><select class="form-select form-select-sm" id="reporte_tipo_comprobante">
+<option value="">
                                                 Todos los Comprobantes
                                             </option>
-
-                                            <option value="01">
+<option value="01">
                                                 Factura
                                             </option>
-
-                                            <option value="03">
+<option value="03">
                                                 Boleta
                                             </option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div class="d-flex gap-2 pt-3">
-
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"
-                                            onclick="exportarReporte('comprobantes-venta','pdf')">
-                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+</select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('comprobantes-venta','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
                                             PDF
-                                        </button>
-
-                                        <button type="button" class="btn btn-outline-success btn-sm w-100"
-                                            onclick="exportarReporte('comprobantes-venta','excel')">
-                                            <i class="bi bi-file-earmark-excel me-1"></i>
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('comprobantes-venta','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
                                             Excel
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-arrow-counterclockwise"></i></span><div><h6 class="mb-1">Anulaciones y devoluciones</h6><p class="mb-0">Control de operaciones anuladas,
+                                            importes devueltos, motivos y usuarios responsables.</p></div></div><details class="ed-proto-filters"><summary><i class="bi bi-sliders2 me-1"></i> Filtros específicos</summary><div class="ed-proto-fields"><div class="ed-filter-item"><label for="reporte_anulacion_servicio">Tipo de servicio</label><select class="form-select form-select-sm" id="reporte_anulacion_servicio">
+<option value="">
+                                                Todos los Servicios
+                                            </option>
+<option value="pasaje">
+                                                Pasajes
+                                            </option>
+<option value="encomienda">
+                                                Encomiendas
+                                            </option>
+<option value="sobreequipaje">
+                                                Sobreequipaje
+                                            </option>
+</select></div></div></details><div class="ed-report-buttons"><button class="btn btn-outline-danger btn-sm w-100" onclick="exportarReporte('anulaciones-devoluciones','pdf')" type="button">
+<i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF
+                                        </button><button class="btn btn-outline-success btn-sm w-100" onclick="exportarReporte('anulaciones-devoluciones','excel')" type="button">
+<i class="bi bi-file-earmark-excel me-1"></i>
+                                            Excel
+                                        </button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-ticket"></i></span><div><h6 class="mb-1">Descuentos y cupones utilizados <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Este reporte se habilitará cuando el módulo de cupones esté implementado y registre sus usos de forma confiable.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-box-seam"></i></span><div><h6 class="mb-1">Seguimiento de encomiendas <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Consulta cada envío desde su recepción hasta la entrega al destinatario.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-box-arrow-right"></i></span><div><h6 class="mb-1">Encomiendas pendientes de entrega <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Lista envíos que llegaron a destino pero aún no fueron retirados o entregados.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-clock"></i></span><div><h6 class="mb-1">Puntualidad de salidas y llegadas <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Compara horarios programados y reales, con minutos de retraso por tramo.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-person-vcard"></i></span><div><h6 class="mb-1">Viajes por conductor <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Resume los viajes asignados y finalizados por conductor, junto con los boletos vendidos vinculados a sus viajes. No calcula puntualidad ni asistencia.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div></div></div></div></section>
+<section class="col-12 ed-report-section" data-ed-category="administracion-control"><div class="card border-0 shadow-sm rounded-4 ed-category-card"><div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0"><div class="d-flex align-items-center gap-2"><div class="ed-group-icon"><i class="bi bi-shield-check"></i></div><div><h5 class="fw-bold mb-1">6. Administración y auditoría</h5><p class="small text-muted mb-0">Seguimiento de acciones del sistema y trazabilidad de usuarios.</p></div></div></div><div class="card-body p-4"><div class="row g-3"><div class="col-12 col-md-6 col-xxl-4 ed-report-item"><article class="report-card ed-report-card ed-proto-card"><div class="ed-report-heading"><span class="ed-report-symbol"><i class="bi bi-shield-check"></i></span><div><h6 class="mb-1">Auditoría de operaciones y usuarios <span class="ed-soon">PRÓXIMAMENTE</span></h6><p class="mb-0">Registra quién hizo cada cambio, cuándo, sobre qué dato y con qué resultado.</p></div></div><div class="ed-report-buttons"><button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled title="Este reporte todavía no está conectado con Laravel"><i class="bi bi-lock me-1"></i> Pendiente de implementación</button></div></article></div></div></div></div></section>
         </div>
-
     </div>
-
-
     {{-- =============================================================
         ESTILOS
     ============================================================== --}}
     @push('styles')
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <style>
             .ed-reportes{--ed-primary:#625cff;--ed-border:#e6ebf2;--ed-muted:#738096;--ed-shadow:0 3px 12px rgba(30,45,75,.055);color:#182230;font-size:14px}
             .ed-reportes .ed-category-card,.ed-reportes .ed-category-nav,.ed-reportes .ed-stat{background:#fff;border:1px solid #edf0f5!important;border-radius:16px!important;box-shadow:var(--ed-shadow)!important}
@@ -1225,6 +495,32 @@
             .ed-reportes .ed-linked-filter{font-size:11px;color:#66748b;background:#f7f8fc;border:1px dashed #e2e6f1;border-radius:8px;padding:9px 10px}
             .ed-reportes [hidden]{display:none!important}
             @media(max-width:767px){.ed-reportes .ed-category-card>.card-body{padding:14px!important}.ed-reportes .ed-category-card>.card-header{padding:16px 14px 5px!important}.ed-reportes .ed-stat{padding:11px;gap:8px}.ed-reportes .ed-stat strong{font-size:19px}.ed-reportes .ed-stat-icon{flex-basis:32px;height:32px}.ed-reportes .ed-search{width:100%}.ed-reportes #filterForm .btn-group{flex-wrap:wrap}.ed-reportes #filterForm .btn-group label{flex:1 0 30%}}
+
+/* Adaptación visual del prototipo EDIMSA, manteniendo las rutas Laravel */
+.ed-reportes .ed-category-card>.card-header{padding-bottom:15px!important}
+.ed-reportes .ed-group-icon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:12px;background:#e8e8ff;color:#625cff;font-size:19px}
+.ed-reportes .ed-proto-card{min-height:175px;gap:13px;padding:17px!important;background:linear-gradient(160deg,#fff,#fcfcfe)}
+.ed-reportes .ed-report-heading{display:flex;gap:11px;align-items:flex-start}
+.ed-reportes .ed-report-symbol{display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:10px;background:#e8e8ff;color:#625cff;font-size:17px}
+.ed-reportes .ed-report-heading>div{min-width:0}
+.ed-reportes .ed-report-heading h6{font-size:13px!important;margin:1px 0 5px!important}
+.ed-reportes .ed-report-heading p{min-height:34px;line-height:1.5!important;font-size:11px!important}
+.ed-reportes .ed-report-buttons{display:flex;gap:8px;margin-top:auto}
+.ed-reportes .ed-report-buttons button{flex:1;min-width:0}
+.ed-reportes .ed-soon{font-size:9px;background:#fff1d3;color:#946600;border-radius:6px;padding:3px 5px;margin-left:4px;white-space:nowrap}
+.ed-reportes .ed-proto-filters{border:1px solid #e6ebf2;border-radius:10px;padding:0 10px;background:#f8f9fd}
+.ed-reportes .ed-proto-filters summary{cursor:pointer;list-style:none;color:#625cff;padding:10px 1px;font-size:11px;font-weight:800}
+.ed-reportes .ed-proto-filters summary::-webkit-details-marker{display:none}
+.ed-reportes .ed-proto-filters summary:after{content:'+';float:right}
+.ed-reportes .ed-proto-filters[open] summary:after{content:'−'}
+.ed-reportes .ed-proto-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-bottom:12px}
+.ed-reportes .ed-filter-item{min-width:0}
+.ed-reportes .ed-filter-item label{display:block;font-size:10px;color:#738096;margin-bottom:5px}
+.ed-reportes .ed-filter-item select{width:100%}
+.ed-reportes .ed-category-pills{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+.ed-reportes .ed-person-tag{font-weight:650}
+@media(max-width:650px){.ed-reportes .ed-proto-fields{grid-template-columns:1fr}}
+
         </style>
     @endpush
 
@@ -1575,6 +871,9 @@
                 descargarHistorialPersonal(formato, {
                     pdf: @json(route('reportes.historial.pasajero.pdf')),
                     excel: @json(route('reportes.historial.pasajero.excel')),
+                }, {
+                    pasajes_sucursal_id: document.getElementById('pasajes_sucursal_id')?.value || '',
+                    pasajes_usuario_id: document.getElementById('pasajes_usuario_id')?.value || '',
                 });
             }
 
